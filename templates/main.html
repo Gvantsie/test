@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block title %}
+    Main Page
+{% endblock %}
+
+{% block body %}
+    <div class="row justify-content-around mt-4">
+        {% if products %}
+            <h4 style="color: #bb0202;" class="text-center">Products</h4><hr>
+            {% for product in products %}
+                <div class="col">
+                    <div class="card h-100" style="width: 18rem; height: 100%">
+                        <img src="/static/images/{{ product['img'] }}" class="card-img-top" alt="...">
+                        <div class="card-body d-flex flex-column justify-content-between">
+                            <h5 class="card-text">{{ product['price'] }} ₾</h5>
+                            <p class="card-title">{{ product['name'] }}</p>
+                            <a href="/detailed/{{ product['id'] }}" class="btn btn-success">More</a>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <form method="POST" action="/add-to-cart/{{ product.id }}">
+                                    <button type="submit" class="btn btn-warning">🛒</button>
+                                </form>
+                                <form method="POST" action="/add-to-wishlist/{{ product.id }}">
+                                    <button type="submit" class="btn btn-danger">🤍</button>
+                                </form>
+                            </div>
+                            {% if current_user.role == "Admin" %}
+                                <a href="/delete_product/{{ product['id'] }}" class="btn btn-danger">Delete</a>
+                                <a href="/edit_product/{{ product.id }}" class="btn btn-warning">Update</a>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        {% else %}
+            <h4>There are no Products yet</h4>
+        {% endif %}
+    </div>
+{% endblock %}
+
+
+

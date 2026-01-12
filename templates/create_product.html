@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block title %}
+    Create New Product
+{% endblock %}
+
+{% block body %}
+    <form class="row g-2 mt-1" method="post" enctype="multipart/form-data">
+        {{ form.hidden_tag() }}
+
+        {% for errors in form.errors.values() %}
+            <div class="alert alert-danger">
+                {% for error in errors %}
+                    * {{ error }}<br>
+                {% endfor %}
+            </div>
+        {% endfor %}
+        <div class="col-6 offset-3 my-2" >
+            <div class="row">
+                {{ form.img.label }}
+                {{ form.img(class="form-control", accept=".png, .jpeg, .jpg")}}
+            </div>
+            <div class="row mt-2">
+                {{ form.name(class="form-control", placeholder=form.name.label.text) }}
+            </div>
+            <div class="row mt-2">
+                {{ form.price(class="form-control", placeholder=form.price.label.text) }}
+            </div>
+            <div class="row mt-2">
+                {{ form.submit(class="btn btn-success") }}
+            </div>
+        </div>
+    </form>
+{% endblock %}

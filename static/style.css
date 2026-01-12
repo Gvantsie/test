@@ -1,0 +1,15 @@
+.bg-purple {
+    background-color: #e1bde1;
+    color: lightcyan;
+}
+
+.btn-remove {
+    background-color: rgba(245, 197, 219, 0.76);
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    cursor: pointer;
+}
+.btn-remove:hover {
+    background-color: rgba(245, 150, 200, 0.76);
+}

@@ -1,0 +1,133 @@
+{% extends "base.html" %}
+
+{% block title %}
+    Your Shopping Cart
+{% endblock %}
+
+{% block body %}
+    <div class="row justify-content-around mt-4">
+        {% if cart_items %}
+            <section class="h-100 h-custom" class="bg-body-tertiary rounded border border-dark">
+                <div class="container py-5 h-100">
+                    <div class="row d-flex justify-content-center align-items-center h-100">
+                        <div class="col-12">
+                            <div class="card card-registration card-registration-2" style="border-radius: 15px;">
+                                <div class="card-body p-0">
+                                    <div class="row g-0">
+                                        <div class="col-lg-8">
+                                            <div class="p-5">
+                                                <div class="d-flex justify-content-between align-items-center mb-5">
+                                                    <h2 class="fw-bold mb-0">Shopping Cart</h2>
+                                                    <h6 class="mb-0 text-muted">{{ quantity }} items</h6>
+                                                </div>
+                                                <hr class="my-4">
+                                                {% for item in cart_items %}
+                                                    <div class="row mb-4 d-flex justify-content-between align-items-center">
+                                                        <div class="col-md-2 col-lg-2 col-xl-2">
+                                                            <img
+                                                                    src="/static/images/{{ item.img }}"
+                                                                    class="img-fluid rounded-3" alt="{{ item.name }}">
+                                                        </div>
+                                                        <div class="col-md-3 col-lg-3 col-xl-3">
+                                                            <h6 class="mb-0">{{ item.name }}</h6>
+                                                        </div>
+                                                        <div class="col-md-3 col-lg-3 col-xl-2 d-flex">
+                                                            <form method="POST" action="/update-cart-item/{{ item.id }}"
+                                                                  class="d-flex align-items-center">
+                                                                <button type="submit" name="action" value="decrease"
+                                                                        class="btn btn-link px-2">−
+                                                                </button>
+
+                                                                <input type="number"
+                                                                       value="{{ each_product_quantity }}"
+                                                                       class="form-control form-control-sm text-center mx-2"
+                                                                       readonly
+                                                                       style="width: 50px;">
+
+                                                                <button type="submit" name="action" value="increase"
+                                                                        class="btn btn-link px-2">+
+                                                                </button>
+                                                            </form>
+
+
+                                                        </div>
+                                                        <div class="col-md-3 col-lg-2 col-xl-2 offset-lg-1">
+                                                            <h6 class="mb-0">{{ item.price }}₾</h6>
+                                                        </div>
+                                                        <div class="col-md-1 col-lg-1 col-xl-1 text-end">
+                                                            <form method="POST"
+                                                                  action="/delete-from-cart/{{ item.id }}">
+                                                                <button type="submit" class="btn btn-remove btn-sm">❌
+                                                                </button>
+                                                            </form>
+                                                        </div>
+                                                    </div>
+                                                    <hr class="my-4">
+                                                {% endfor %}
+                                                <div class="pt-5">
+                                                    <h6 class="mb-0"><a href="/" class="text-body"><i
+                                                            class="fas fa-long-arrow-alt-left me-2"></i>Back to shop</a>
+                                                    </h6>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-4 bg-body-tertiary rounded-end">
+                                            <div class="p-5">
+                                                <h3 class="fw-bold mb-5 mt-2 pt-1">Summary</h3>
+                                                <hr class="my-4">
+
+                                                <div class="d-flex justify-content-between mb-4">
+                                                    <h5 class="text-uppercase">Total Price</h5>
+                                                    <h5>₾ {{ total_price }}</h5>
+                                                </div>
+
+                                                <h5 class="text-uppercase mb-3">Shipping</h5>
+
+                                                <div class="mb-4 pb-2">
+                                                    <select data-mdb-select-init class="form-select">
+                                                        <option value="1">Standard-Delivery- ₾5.00</option>
+                                                        <option value="2">Quicker Delivery- ₾25.00</option>
+                                                    </select>
+                                                </div>
+
+                                                <h5 class="text-uppercase mb-3">Give code</h5>
+
+                                                <div class="mb-5">
+                                                    <div data-mdb-input-init class="form-outline">
+                                                        <input type="text" id="form3"
+                                                               class="form-control form-control-lg"/>
+                                                        <label class="form-label" for="form3">Enter your
+                                                            code</label>
+                                                    </div>
+                                                </div>
+
+                                                <hr class="my-4">
+
+                                                <div class="d-flex justify-content-between mb-5">
+                                                    <h5 class="text-uppercase">Subtotal</h5>
+                                                    <h5>₾ {{ total_price }}</h5>
+                                                </div>
+
+                                                <button type="button" data-mdb-button-init data-mdb-ripple-init
+                                                        class="btn btn-dark btn-block btn-lg"
+                                                        data-mdb-ripple-color="dark">Buy now
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        {% else %}
+            <h4 style="color: #bb0202;" class="text-center">Shopping Cart is empty.</h4>
+        {% endif %}
+    </div>
+{% endblock %}
+
+
+
+
+
